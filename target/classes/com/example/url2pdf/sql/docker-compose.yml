@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: url2pdf-db
+    environment:
+      POSTGRES_USER: url2pdf
+      POSTGRES_PASSWORD: secret
+      POSTGRES_DB: url2pdf
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  db_data:
