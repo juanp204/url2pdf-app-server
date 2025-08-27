@@ -101,9 +101,6 @@ public class NodeCoordinatorImpl extends UnicastRemoteObject implements NodeCoor
 
                     // 5) marcar item como completed indicando path/filename
                     dao.markCompleted(r.itemId, nodeId, dir.toString(), storedFilename);
-                } else if (r.success) {
-                    // Resultado exitoso pero sin contenido (mantener compatibilidad)
-                    dao.markCompleted(r.itemId, nodeId, r.outputPath, r.filename);
                 } else {
                     // fallo
                     dao.markFailed(r.itemId, nodeId, r.error == null ? "unknown" : r.error);

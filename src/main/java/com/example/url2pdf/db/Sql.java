@@ -30,7 +30,7 @@ public class Sql {
             = "UPDATE request_items SET state='PROCESSING', processing_started_at=now() WHERE id=? AND assigned_node_id=?";
 
     public static final String MARK_COMPLETED
-            = "UPDATE request_items SET state='COMPLETED', completed_at=now(), output_path=?, output_filename=? WHERE id=? AND assigned_node_id=?";
+            = "UPDATE request_items SET state='COMPLETED', completed_at=now(), output_filename=? WHERE id=? AND assigned_node_id=?";
 
     public static final String MARK_FAILED
             = "UPDATE request_items SET state='FAILED', attempts=attempts+1, last_error=?, last_failed_at=now() WHERE id=? AND assigned_node_id=?";
@@ -41,7 +41,7 @@ public class Sql {
               ON CONFLICT (node_id) DO UPDATE SET capacity=excluded.capacity, last_seen=now(), active=true""";
 
     public static final String SELECT_REQUEST_STATUS
-            = "SELECT id, url, state, attempts, output_filename, output_path, last_error FROM request_items WHERE request_id=? ORDER BY created_at";
+            = "SELECT id, url, state, attempts, output_filename, last_error FROM request_items WHERE request_id=? ORDER BY created_at";
 
     // Añadir estas constantes
     public static final String INSERT_FILE

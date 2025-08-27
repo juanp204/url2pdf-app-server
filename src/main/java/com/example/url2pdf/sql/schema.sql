@@ -29,7 +29,6 @@ CREATE TABLE IF NOT EXISTS request_items (
   lease_until TIMESTAMPTZ,
   processing_started_at TIMESTAMPTZ,
   completed_at TIMESTAMPTZ,
-  output_path TEXT,
   output_filename TEXT,
   last_error TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()

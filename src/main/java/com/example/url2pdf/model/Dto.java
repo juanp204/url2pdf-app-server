@@ -42,7 +42,6 @@ public class Dto {
 
         public UUID itemId;
         public boolean success;
-        public String outputPath;    // mantiene compatibilidad
         public String filename;      // mantiene compatibilidad (nombre almacenado)
         public String error;
 

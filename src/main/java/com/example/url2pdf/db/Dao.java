@@ -116,7 +116,6 @@ public class Dao {
                     row.put("state", rs.getString("state"));
                     row.put("attempts", rs.getInt("attempts"));
                     row.put("output_filename", rs.getString("output_filename"));
-                    row.put("output_path", rs.getString("output_path"));
                     row.put("last_error", rs.getString("last_error"));
                     out.add(row);
                 }
