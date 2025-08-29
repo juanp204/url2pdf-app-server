@@ -28,6 +28,12 @@ public class NodeCoordinatorImpl extends UnicastRemoteObject implements NodeCoor
             int ask = Math.max(1, Math.min(want, capacity));
             dao.upsertNode(nodeId, capacity);
             var rows = dao.assignItems(nodeId, cfg.leaseSeconds, ask);
+
+            // Devolver lista vacía si no hay tareas
+            if (rows.isEmpty()) {
+                return java.util.Collections.emptyList();
+            }
+
             List<Dto.Task> tasks = new ArrayList<>();
             for (var r : rows) {
                 Dto.Task t = new Dto.Task();
@@ -39,7 +45,8 @@ public class NodeCoordinatorImpl extends UnicastRemoteObject implements NodeCoor
             }
             return tasks;
         } catch (SQLException e) {
-            throw new RemoteException("DB error", e);
+            // ENVOLVER la excepción, no dejar que se serialice PSQLException
+            throw new RemoteException("Database error in fetchTasks: " + e.getMessage());
         }
     }
 
